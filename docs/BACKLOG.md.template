@@ -1,0 +1,15 @@
+# Backlog
+
+Statussen: `todo` → `bezig` → `review` → `klaar` (of `geblokkeerd`).
+Prefixen: `T` coder · `D` designer · `S` CISO · `R` researcher · `I` docker · `P` opdrachtgever. Extra rollen krijgen een
+eigen letter.
+Verdeeld werkmodel: elke taak voor een agent is ook een GitHub-issue; de status volgt de labels
+(`docs/werkmodel/verdeeld.md` §3). Lokaal: schrap de kolom Issue.
+
+| ID | Taak | Spec | Eigenaar | Issue | Status |
+|---|---|---|---|---|---|
+
+## Acties voor de opdrachtgever
+
+| # | Actie | Nodig voor | Status |
+|---|---|---|---|

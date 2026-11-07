@@ -1,0 +1,45 @@
+# Secrets en echte data — nooit in git
+.secrets/
+sourcedocs/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.age
+id_*
+*.cnf
+app.env
+.htpasswd
+
+# Databases, back-ups, gegenereerde bestanden
+data/
+output/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.sql.gz
+*.dump
+*.partial
+
+# Logs
+logs/
+*.log
+
+# Tijdelijke worktrees binnen de clone (bijv. het QA-bord)
+.tmp/
+
+# Claude Code lokaal
+.claude/settings.local.json
+.claude/worktrees/
+
+# OS / editors / build
+.DS_Store
+.idea/
+.vscode/
+node_modules/
+dist/
+coverage/
