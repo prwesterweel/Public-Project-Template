@@ -16,7 +16,9 @@ Vraag in één of twee rondes uit. Waar de opdrachtgever niets anders zegt, geld
 2. **Gebruikers:** alleen de opdrachtgever, of meerdere? Rollen? Moeten ze inloggen? (standaard: passkeys, een
    apart beheersaccount, en beheerders zien geen inhoud van gebruikers: `docs/patronen/accounts.md`)
 3. **Fasering:** wat is fase 1 (MVP), en wat komt later?
-4. **Soort project:** website/webapp, statische site, CLI, app, of alleen onderzoek of documenten.
+4. **Soort project:** website/webapp, statische site, CLI, app, of alleen onderzoek of documenten. Of een
+   **platformproject**: een VPS-Host-manager die alle apps op één VPS host (`docs/hosting/host-manager.md`). Vraag
+   dan ook: welke VPS, welke apps er al draaien, wie de root-stappen doet, en welke proxy.
 5. **Stack:** (standaard voor webapps: Node.js 24 LTS + Fastify, plain HTML/CSS/vanilla JS, SQLite via `node:sqlite`,
    PDFKit als PDF nodig is). Eenvoud boven frameworks.
 6. **Hosting:** (standaard: **een VPS die beheerd wordt door een VPS-Host-manager** voor alles wat geen statische
@@ -61,7 +63,10 @@ Ontbreekt iets (bijv. omdat alleen dit bestand gekopieerd is), haal het dan uit 
      `templates/vps/scripts/release-prepare.sh` als basis naar `scripts/` kopiëren). Kopieer de sjablonen die je
      gebruikt naar hun plek en vul de `{{…}}`/`<…>`-waarden in. Met de VPS-route: zet het concept van
      `deploy/app.json` en `deploy/Dockerfile` en de RFC aan de VPS-Host-manager als taken in de backlog
-     (`docs/hosting/vps-docker.md`, "Volgorde bij een nieuwe app").
+     (`docs/hosting/vps-docker.md`, "Volgorde bij een nieuwe app"). Bij een **platformproject**: houd
+     `docs/hosting/host-manager.md` en `docs/hosting/app-contract.md` (dat wordt je eigen spec), verwijder de andere
+     hostingdocs en `templates/`, en zet de stappen van `host-manager.md` §4 in de backlog. Alleen bij de VPS-route of
+     een platformproject houd je `docs/handoffs/_rfc-hosting.md` en `docs/ops/_draaiboek.md`.
    - **Accounts:** heeft het project geen logins, verwijder dan `docs/patronen/accounts.md`; anders neem je het over
      in een ADR.
    - **Werkmodel:** vul het in §2 in. Lokaal: schrap §2.2, de rij Dispatcher in §1 en de verwijzingen naar
@@ -307,6 +312,10 @@ host** voor statische sites. Houd hier alleen de gekozen route; de details staan
     commando.
 - **Statische route** (`docs/hosting/statisch.md`): alleen de deploy-branches bouwen, release = fast-forward via een
   script, `_headers` per documentpad, geen serverfuncties, formulieren, identity of analytics van de host.
+- **Platformproject** (`docs/hosting/host-manager.md`; dit project ís de VPS-Host-manager): de AI-sessies hebben nooit
+  root; root draait alleen uit een root-clone op een getypte sha; het platform keurt manifest en Dockerfile van elke
+  app goed; de CISO toetst vóór elke install en elke wijziging die alle sites raakt; de opdrachtgever voert op de host
+  alleen commando's uit die van dit project komen.
 
 ## 8. Lessen uit eerdere projecten
 - Een masker-regex op een secretbestand kan een wachtwoord lekken. Gebruik nooit maskeren, alleen "gevuld/leeg".
@@ -343,7 +352,7 @@ host** voor statische sites. Houd hier alleen de gekozen route; de details staan
 - Twee coders tegelijk op dezelfde schermen gaf conflicten in zes bestanden; laat de agent dan zelf `main` in zijn
   branch mergen en de conflicten oplossen.
 - Een overgang met bestaande data of een gedeeld onderdeel (bijv. een app naar de VPS-Host-manager, of een
-  proxy-wissel) gaat met een **draaiboek** in `docs/ops/`. Per stap staan erin:
+  proxy-wissel) gaat met een **draaiboek** in `docs/ops/` (sjabloon: `docs/ops/_draaiboek.md`). Per stap staan erin:
   - wie de stap doet;
   - het exacte commando;
   - wat je moet zien;

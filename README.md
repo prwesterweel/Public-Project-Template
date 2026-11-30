@@ -35,7 +35,9 @@ Typ bijvoorbeeld "start". De architect ziet de status **NIEUW** in `CLAUDE.md` e
 | `.claude/agents/*.md` | de definities van de agents coder, designer, CISO en researcher |
 | `docs/specs/_template.md`, `docs/adr/0000-template.md`, `docs/handoffs/_template.md` | sjablonen |
 | `docs/BACKLOG.md.template` | `docs/BACKLOG.md` |
-| `docs/hosting/vps-docker.md`, `docs/hosting/statisch.md` | de twee hostingroutes; de architect houdt er één |
+| `docs/hosting/vps-docker.md`, `docs/hosting/statisch.md` | de twee hostingroutes voor een app; de architect houdt er één |
+| `docs/hosting/host-manager.md`, `docs/hosting/app-contract.md` | alleen voor een platformproject: een eigen VPS-Host-manager opzetten, en het generieke app-contract |
+| `docs/handoffs/_rfc-hosting.md`, `docs/ops/_draaiboek.md` | sjablonen voor een hosting-RFC (deel 1 en 2) en een draaiboek |
 | `docs/patronen/accounts.md` | het patroon voor accounts en beheer (passkeys, eerste beheersaccount via een job, step-up); alleen bij logins |
 | `templates/vps/`, `templates/shared/` | herbruikbare sjablonen (release-prepare, headers-parser) |
 | `docs/werkmodel/verdeeld.md`, `docs/werkmodel/dispatcher.md` | het verdeelde werkmodel en de instructie voor de lokale dispatcher (alleen bij verdeeld) |
@@ -49,7 +51,9 @@ Typ bijvoorbeeld "start". De architect ziet de status **NIEUW** in `CLAUDE.md` e
 - De hostingroutes noemen geen provider. Kies die per project en leg hem vast in een ADR.
 - De VPS-route gaat uit van een VPS-Host-manager. `<hm>-release` en de andere commando's in
   `docs/hosting/vps-docker.md` zijn plaatshouders: vervang ze door de namen uit het app-contract van je eigen
-  VPS-Host-manager.
+  VPS-Host-manager. **Heb je er nog geen?** Start dan eerst een project met deze template en kies in de intake
+  "platformproject": de architect zet de VPS-Host-manager op volgens `docs/hosting/host-manager.md` en
+  `docs/hosting/app-contract.md`. Daarna maak je de apps.
 
 ## Onderhoud
 Leer je in een project iets nieuws (een regel, een valkuil, een betere werkwijze)? Zet het dan in

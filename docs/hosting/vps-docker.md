@@ -8,6 +8,9 @@ VPS-Host-manager; lees dat, want dit bestand vat alleen samen. Leg de keuzes voo
 In dit bestand staat `<hm>-release` voor het releasescript van de VPS-Host-manager, `<hm>-install` voor de install
 en `<hm>-status` voor status en logs. Gebruik de echte namen uit het app-contract.
 
+Een generieke versie van het app-contract staat in `docs/hosting/app-contract.md`. Heb je nog geen VPS-Host-manager,
+zet die dan eerst op als eigen project (`docs/hosting/host-manager.md`).
+
 ## Taakverdeling
 - **Dit project (de app)** levert, op een sha in de eigen repo:
   - de broncode;
@@ -39,7 +42,7 @@ De app bouwt dus **geen** eigen proxy, compose, release- of installscript en hee
   VPS-Host-manager; die controleert de stap en geeft de opdrachtgever het commando met de terugweg.
   Staging-releases doe je zelf.
 - Een nieuwe app, een nieuw site-blok, een netwerk, egress, een volume, een job of een wijziging aan `app.json` of de
-  `Dockerfile`: altijd een **RFC aan de architect van de VPS-Host-manager**, als handoff
+  `Dockerfile`: altijd een **RFC aan de architect van de VPS-Host-manager** (sjabloon: `docs/handoffs/_rfc-hosting.md`), als handoff
   (`docs/handoffs/JJJJ-MM-DD-<app>-architect-vps-host-manager-architect-<onderwerp>.md`) of als bericht aan die
   sessie. De opdrachtgever weet ervan.
 - **`deploy/app.json` en de `Dockerfile` zijn bevroren na goedkeuring.** De VPS-Host-manager bewaart een goedgekeurde
