@@ -1,7 +1,10 @@
 # project-template
 
 Startpakket voor een nieuw softwareproject met Claude Code: een Claude-architect en de agents coder, designer,
-CISO, researcher en docker. Gebaseerd op de werkwijze van een aantal echte projecten (2026). Jij bent in deze
+CISO en researcher. Gebaseerd op de werkwijze van een aantal echte projecten (2026). Hosting-standaard: een VPS voor
+alles wat geen statische site is, beheerd door een **VPS-Host-manager** (een eigen platformproject dat proxy, compose
+en release verzorgt; een app levert alleen broncode, `deploy/Dockerfile` en `deploy/app.json`), en een statische host
+voor statische sites. Jij bent in deze
 template de **opdrachtgever**: je bepaalt wat er gebouwd wordt, keurt specs en ADR's goed en geeft akkoord op
 productie.
 
@@ -29,10 +32,11 @@ Typ bijvoorbeeld "start". De architect ziet de status **NIEUW** in `CLAUDE.md` e
 | Bestand | Wordt in het project |
 |---|---|
 | `CLAUDE.md.template` | `CLAUDE.md`: rollen, agentbeleid, werkwijze, contextbeheer, secrets-regels, hosting, lessen |
-| `.claude/agents/*.md` | de definities van de agents coder, designer, CISO, researcher en docker |
+| `.claude/agents/*.md` | de definities van de agents coder, designer, CISO en researcher |
 | `docs/specs/_template.md`, `docs/adr/0000-template.md`, `docs/handoffs/_template.md` | sjablonen |
 | `docs/BACKLOG.md.template` | `docs/BACKLOG.md` |
 | `docs/hosting/vps-docker.md`, `docs/hosting/statisch.md` | de twee hostingroutes; de architect houdt er één |
+| `docs/patronen/accounts.md` | het patroon voor accounts en beheer (passkeys, eerste beheersaccount via een job, step-up); alleen bij logins |
 | `templates/vps/`, `templates/shared/` | herbruikbare sjablonen (release-prepare, headers-parser) |
 | `docs/werkmodel/verdeeld.md`, `docs/werkmodel/dispatcher.md` | het verdeelde werkmodel en de instructie voor de lokale dispatcher (alleen bij verdeeld) |
 | `templates/verdeeld/scripts/` | `watch-github.sh` (polling door de architect), `gh-labels.sh` (labels), `qa.sh` (QA-bord) |
@@ -43,6 +47,9 @@ Typ bijvoorbeeld "start". De architect ziet de status **NIEUW** in `CLAUDE.md` e
 - De standaarden in de intake (`CLAUDE.md.template` §0.1: stack, inlog, hosting, taal) zijn een uitgangspunt. Pas
   ze aan naar je eigen voorkeuren; de architect vraagt per project wat afwijkt.
 - De hostingroutes noemen geen provider. Kies die per project en leg hem vast in een ADR.
+- De VPS-route gaat uit van een VPS-Host-manager. `<hm>-release` en de andere commando's in
+  `docs/hosting/vps-docker.md` zijn plaatshouders: vervang ze door de namen uit het app-contract van je eigen
+  VPS-Host-manager.
 
 ## Onderhoud
 Leer je in een project iets nieuws (een regel, een valkuil, een betere werkwijze)? Zet het dan in

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Wait until an issue or PR of this repo changes, then exit (template: distributed model, docs/werkmodel/verdeeld.md §7).
+# Wait until an issue or PR of this repo changes, then exit (template: distributed model, docs/werkmodel/verdeeld.md §8).
 # The cloud architect runs this in the background; the session wakes up when it exits.
 #
 #   scripts/watch-github.sh [since] [interval-seconds] [max-minutes]

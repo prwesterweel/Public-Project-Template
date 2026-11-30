@@ -6,15 +6,18 @@
 #
 # Refuses on: dirty working tree, sha not on origin/main, no app change, no fast-forward, red tests, and for
 # production a sha that is not origin/staging. Never force-pushes. Asks for confirmation; production requires
-# typing "akkoord opdrachtgever". Deploys nothing: afterwards run `sudo ${PROJECT}-release staging`, or for production
-# `sudo ${PROJECT}-release production <sha from the review message>` (the root release script, see docs/hosting/vps-docker.md).
+# typing "akkoord opdrachtgever". Deploys nothing: afterwards run `sudo ${HM_RELEASE} ${PROJECT} staging`, or for production
+# (the owner) `sudo ${HM_RELEASE} ${PROJECT} production <sha from the review message>` (the VPS-Host-manager's app contract).
+# Only for apps with a staging/production branch; an app that releases `main` does not need this script.
 
 set -euo pipefail
 
-# TEMPLATE: set the project name ({{project}}-release on the host) and the paths that end up in the app image.
+# TEMPLATE: set the app name (as in deploy/app.json), the release script of the VPS-Host-manager, and the paths
+# that end up in the app image.
 PROJECT={{project}}
+HM_RELEASE={{hm}}-release
 
-# Files that end up in the app image (deploy/Dockerfile). deploy/ itself is installed by the owner (infra).
+# Files that end up in the app image (built with the approved deploy/Dockerfile at the VPS-Host-manager).
 APP_PATHS=(public/ server/ config/ scripts/lib/ package.json package-lock.json)  # TEMPLATE: adjust
 
 die() {
@@ -32,8 +35,7 @@ usage() {
 branch="$1"
 case "$branch" in
   staging) default_ref=origin/main next=staging ;;
-  # The sha for ${PROJECT}-release comes from the review message, not from this output
-  # (see the ADR on the trust model).
+  # The sha for the release comes from the review message, not from this output.
   production) default_ref=origin/staging next="production <sha from the review message>" ;;
   *) usage ;;
 esac
@@ -61,7 +63,7 @@ fi
 if git rev-parse --verify --quiet "refs/remotes/origin/$branch" >/dev/null; then
   base="origin/$branch"
   base_sha="$(git rev-parse "$base")"
-  [[ "$base_sha" != "$sha" ]] || die "origin/$branch is already at $sha (deploy it with: sudo ${PROJECT}-release $next)"
+  [[ "$base_sha" != "$sha" ]] || die "origin/$branch is already at $sha (deploy it with: sudo ${HM_RELEASE} ${PROJECT} $next)"
   changed="$(git diff --name-only "$base_sha" "$sha" -- "${APP_PATHS[@]}")"
   [[ -n "$changed" ]] || die "no app change between origin/$branch and $sha (${APP_PATHS[*]})"
   git merge-base --is-ancestor "$base_sha" "$sha" || die "not a fast-forward: origin/$branch is not an ancestor of $sha"
@@ -111,4 +113,4 @@ IFS= read -r answer || true
 # Fast-forward only: no --force. Creates the branch on origin if it does not exist yet.
 git push origin "$sha:refs/heads/$branch"
 echo "release-prepare: origin/$branch is now at $(git rev-parse --short "$sha")"
-echo "release-prepare: next: sudo ${PROJECT}-release $next"
+echo "release-prepare: next: sudo ${HM_RELEASE} ${PROJECT} $next"
